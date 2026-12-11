@@ -3,7 +3,7 @@
   var backToTop = (theme.labels && theme.labels.back_to_top) || __('back_to_top');
   var tocHtml = '';
   if (page.toc === undefined ? theme.toc : page.toc) {
-    tocHtml = toc(page.content, { list_number: false, max_depth: 3 });
+    tocHtml = toc(page.content, { list_number: false, max_depth: 4 });
   }
   var hasToc = tocHtml && tocHtml.indexOf('<ol') !== -1;
 %>
@@ -14,6 +14,23 @@
       <%- partial('_partial/post/meta', {item: page, compact: false}) %>
     </header>
 
+    <% if (hasToc) { %>
+      <details class="post-toc-inline">
+        <summary class="post-toc-inline-summary">
+          <span class="post-toc-inline-left">
+            <svg class="post-toc-inline-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4l4 4-4 4" />
+            </svg>
+            <span><%= tocTitle %></span>
+          </span>
+          <span class="post-toc-inline-count" aria-hidden="true"></span>
+        </summary>
+        <nav class="post-toc-inline-body" aria-label="<%= tocTitle %>">
+          <div class="post-toc-inline-list"><%- tocHtml %></div>
+        </nav>
+      </details>
+    <% } %>
+
     <div class="post-content">
       <%- page.content %>
     </div>
@@ -22,9 +39,15 @@
   </article>
 
   <% if (hasToc) { %>
-    <aside class="post-sidebar">
+    <aside class="post-sidebar" aria-label="<%= tocTitle %>">
       <div class="post-sidebar-inner">
-        <div class="post-toc"><%- tocHtml %></div>
+        <p class="post-toc-title"><%= tocTitle %></p>
+        <nav class="post-toc" aria-label="<%= tocTitle %>">
+          <div class="post-toc-list-wrap">
+            <span class="post-toc-indicator" aria-hidden="true"></span>
+            <%- tocHtml %>
+          </div>
+        </nav>
         <a class="back-top-link" href="#top" aria-label="<%= backToTop %>" title="<%= backToTop %>">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </a>

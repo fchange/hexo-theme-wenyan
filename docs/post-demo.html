@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>文言主题 · 文章渲染 Demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.1.0/style.css">
+  <link rel="stylesheet" href="../source/css/theme.css">
+  <style>:root { --accent-source: #b33a2b; }</style>
+</head>
+<body
+  class="is-post header-expanded"
+  data-copy-label="复制"
+  data-copied-label="已复制"
+  data-copy-failed-label="复制失败"
+  data-light-theme-label="切换到浅色主题"
+  data-dark-theme-label="切换到深色主题"
+>
+  <a id="top"></a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-brand" href="#top" aria-label="文言主题 Demo">
+          <svg class="pen-logo" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M9 27L25 11" />
+            <path d="M21 7l8 8-14 14H7v-8z" />
+          </svg>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#top" class="is-active">文章 Demo</a>
+          <a href="#typography">排版节奏</a>
+          <a href="#code-and-table">代码与表格</a>
+          <a href="#media-lightbox">图表与灯箱</a>
+        </nav>
+        <div class="site-social">
+          <button class="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="site-main">
+      <section class="post-shell">
+        <article class="post-article">
+          <header class="post-header">
+            <h1 class="post-title">文言主题文章渲染升级 Demo：无框纸感与微交互细节</h1>
+            <div class="post-meta">
+              <time datetime="2026-12-11">2026-12-11</time>
+              <span>·</span>
+              <span>约 1,680 字</span>
+              <span>·</span>
+              <span class="post-taxonomy post-tags">
+                <a href="#typography">#排版</a>
+                <a href="#toc-design">#目录交互</a>
+                <a href="#media-lightbox">#灯箱预览</a>
+              </span>
+            </div>
+          </header>
+
+          <details class="post-toc-inline">
+            <summary class="post-toc-inline-summary">
+              <span class="post-toc-inline-left">
+                <svg class="post-toc-inline-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" />
+                </svg>
+                <span>目录</span>
+              </span>
+              <span class="post-toc-inline-count" aria-hidden="true"></span>
+            </summary>
+            <nav class="post-toc-inline-body" aria-label="目录">
+              <div class="post-toc-inline-list">
+                <ol class="toc">
+                  <li class="toc-item">
+                    <a class="toc-link" href="#typography">一、霞鹜文楷与无框纸感排版</a>
+                    <ol class="toc-child">
+                      <li class="toc-item"><a class="toc-link" href="#heading-anchors">1.1 标题锚点与轻提示</a></li>
+                    </ol>
+                  </li>
+                  <li class="toc-item"><a class="toc-link" href="#code-and-table">二、代码块复制与响应式宽表格</a></li>
+                  <li class="toc-item"><a class="toc-link" href="#media-lightbox">三、图片与 Mermaid 灯箱放大预览</a></li>
+                  <li class="toc-item"><a class="toc-link" href="#toc-design">四、右侧吸顶目录与滑动指示条</a></li>
+                  <li class="toc-item"><a class="toc-link" href="#ending">五、文末短节触底激活验证</a></li>
+                </ol>
+              </div>
+            </nav>
+          </details>
+
+          <div class="post-content">
+            <p>
+              这是一个可直接双击打开的本地 Demo 页面，实时加载 <code>source/css/theme.css</code> 与 <code>source/js/theme.js</code>。
+              你可以点击右上角的太阳/月亮图标切换<strong>浅色 / 深色模式</strong>，尝试滚动页面、点击右侧目录、悬停标题左侧 <code>#</code> 锚点、复制代码，以及点击配图或流程图打开灯箱。
+            </p>
+
+            <blockquote>
+              <p>所有看不见的细节叠加在一起，才会让一篇长文读起来安静、顺手、毫无打扰。没有多余的边框与装饰条纹，把注意力还给文字本身。</p>
+            </blockquote>
+
+            <h2 id="typography">一、霞鹜文楷与无框纸感排版</h2>
+            <p>
+              正文沿用 <code>LXGW WenKai Lite</code>，配合 <code>1.1rem / 2rem</code> 的舒朗行高与 <code>text-wrap: pretty</code> 段落排布，标题则启用 <code>text-wrap: balance</code>，避免窄屏出现尴尬的单字孤行。
+            </p>
+            <ul>
+              <li>无外框、无重阴影、无装饰条纹，浅色/深色模式自动延续文言主题原有色板与朱砂强调色。</li>
+              <li>行内代码使用柔和底色与高亮字色，例如 <code>useActiveHeading()</code> 或 <code>cubic-bezier(0.23, 1, 0.32, 1)</code>。</li>
+              <li>支持 <mark>重点高亮标记</mark>、清晰的下划线偏移链接（如前往 <a href="#media-lightbox">图片与 Mermaid 灯箱</a>）以及干净的左竖线引用块。</li>
+            </ul>
+
+            <h3 id="heading-anchors">1.1 标题锚点与轻提示</h3>
+            <p>
+              将鼠标移到任意 <code>h2</code>–<code>h4</code> 标题上，左侧会以强 <code>ease-out</code> 柔和浮现 <code>#</code> 锚点。点击它会平滑定位到该章节、复制当前章节的完整链接，并在底部弹出可中断的胶囊轻提示（悬停可暂停自动消失）。
+            </p>
+            <p>
+              再补充一段文字拉出自然的阅读高度，便于体验滚动过程中右侧吸顶目录的滑动指示条切换效果。当你快速点击不同目录项时，程序滚动期间会自动锁定高亮，不会出现中间章节乱闪的情况；一旦你手动滚轮或触控，控制权会立刻交还。
+            </p>
+
+            <hr>
+
+            <h2 id="code-and-table">二、代码块复制与响应式宽表格</h2>
+            <p>
+              代码块工具栏保留语言标识，右侧复制按钮增加了按压缩放（<code>scale(0.96)</code>）与轻微模糊交叉淡入（<code>复制 ↔ ✓ 已复制</code>），超长代码行在代码区内部横向滚动（<code>overscroll-behavior-x: contain</code>），不会带动整个页面偏移。
+            </p>
+
+            <figure class="highlight ts">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="gutter">
+                      <pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span></pre>
+                    </td>
+                    <td class="code">
+                      <pre><span class="line">export function resolveReadingProgress(scrollY: number, viewportHeight: number, totalHeight: number): number {</span><br><span class="line">  const scrollableDistance = Math.max(1, totalHeight - viewportHeight);</span><br><span class="line">  const clampedProgressRatioWithVeryLongIdentifierToVerifyHorizontalScrollInsideCodeBlock = Math.min(1, Math.max(0, scrollY / scrollableDistance));</span><br><span class="line">  return Math.round(clampedProgressRatioWithVeryLongIdentifierToVerifyHorizontalScrollInsideCodeBlock * 100);</span><br><span class="line">}</span></pre>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+
+            <p>
+              宽表格由 <code>initPostTables()</code> 自动包裹在 <code>.post-table-wrap</code> 内，采用实线表头 + 虚线分隔行的书页风格，窄窗口下可独立横向滑动：
+            </p>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>模块名称</th>
+                  <th>动效曲线与时长</th>
+                  <th>交互特性</th>
+                  <th>深浅色适配</th>
+                  <th>窄屏与无障碍表现</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.post-toc-indicator</code></td>
+                  <td><code>220ms cubic-bezier(.23,1,.32,1)</code></td>
+                  <td>GPU <code>translate3d</code> 滑动，首屏零闪跳</td>
+                  <td>跟随 <code>--accent</code></td>
+                  <td><code>&lt; 80rem</code> 自动切换顶部折叠目录</td>
+                </tr>
+                <tr>
+                  <td><code>.code-copy-button</code></td>
+                  <td><code>160ms ease-out + blur(2px)</code></td>
+                  <td>按压 <code>scale(0.96)</code>，两态平滑过渡</td>
+                  <td>适配深色代码栏</td>
+                  <td><code>prefers-reduced-motion</code> 自动降级</td>
+                </tr>
+                <tr>
+                  <td><code>.wenyan-lightbox</code></td>
+                  <td>进入 <code>220ms</code> / 退出 <code>160ms</code></td>
+                  <td>滚轮/按钮缩放、指针捕获拖拽、双击重置</td>
+                  <td>复用主题变量</td>
+                  <td>支持 <code>Esc</code> 关闭并恢复焦点</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2 id="media-lightbox">三、图片与 Mermaid 灯箱放大预览</h2>
+            <p>
+              点击下方任意图片或 Mermaid 流程图，即可打开居中灯箱进行缩放（滚轮或 <code>+</code> / <code>-</code> / <code>0</code> 快捷键）和拖拽平移，双击恢复 100%，按 <code>Esc</code> 或点击遮罩关闭。
+            </p>
+
+            <p>
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='360' viewBox='0 0 960 360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f6faf8'/%3E%3Cstop offset='100%25' stop-color='%23e5f1ec'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='960' height='360' rx='12' fill='url(%23g)'/%3E%3Ccircle cx='210' cy='180' r='74' fill='none' stroke='%23243833' stroke-width='6' opacity='0.2'/%3E%3Cpath d='M185 215 C195 170 225 148 255 138 C262 182 242 212 204 218' fill='none' stroke='%23b33a2b' stroke-width='6' stroke-linecap='round'/%3E%3Ctext x='330' y='168' fill='%23171717' font-family='sans-serif' font-size='30' font-weight='600'%3E点击图片体验居中灯箱缩放与拖拽%3C/text%3E%3Ctext x='330' y='210' fill='%234b5563' font-family='sans-serif' font-size='18'%3E支持滚轮缩放 · 拖拽平移 · 双击重置 · Esc 关闭%3C/text%3E%3C/svg%3E"
+                alt="文言主题灯箱预览示例图"
+              >
+            </p>
+
+            <div class="mermaid" title="点击放大查看流程图">
+              <svg viewBox="0 0 760 210" width="760" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章阅读交互流程">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7280" />
+                  </marker>
+                </defs>
+                <g font-family="sans-serif" font-size="14" text-anchor="middle">
+                  <rect x="24" y="75" width="144" height="58" rx="10" fill="#ffffff" stroke="#b33a2b" stroke-width="1.6" />
+                  <text x="96" y="109" fill="#171717">打开文章页面</text>
+
+                  <line x1="168" y1="104" x2="218" y2="104" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)" />
+
+                  <rect x="224" y="75" width="154" height="58" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+                  <text x="301" y="100" fill="#171717">初始化目录与锚点</text>
+                  <text x="301" y="120" fill="#6b7280" font-size="12">GPU 指示条首帧落位</text>
+
+                  <line x1="378" y1="104" x2="428" y2="104" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)" />
+
+                  <rect x="434" y="34" width="148" height="52" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+                  <text x="508" y="65" fill="#171717">点击目录平滑锁定</text>
+
+                  <rect x="434" y="122" width="148" height="52" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+                  <text x="508" y="153" fill="#171717">点击图文灯箱缩放</text>
+
+                  <path d="M 378 104 C 402 104 402 60 428 60" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                  <path d="M 378 104 C 402 104 402 148 428 148" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+
+                  <rect x="618" y="75" width="120" height="58" rx="10" fill="#ffffff" stroke="#b33a2b" stroke-width="1.6" />
+                  <text x="678" y="109" fill="#171717">安静纸感阅读</text>
+
+                  <path d="M 582 60 C 600 60 600 104 614 104" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                  <path d="M 582 148 C 600 148 600 104 614 104" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                </g>
+              </svg>
+            </div>
+
+            <h2 id="toc-design">四、右侧吸顶目录与滑动指示条</h2>
+            <p>
+              桌面端右侧栏使用 <code>align-items: stretch</code> 撑满整篇文章高度，内部 <code>.post-sidebar-inner</code> 始终固定在视口顶部。随着页面滚动，左侧细竖条指示器只通过 <code>transform: translate3d()</code> 移动，不触发布局重排。
+            </p>
+            <p>
+              激活项不再切换 <code>font-weight</code>，因此多行长标题不会在激活时突然换行抖动；当把浏览器窗口拉窄到 <code>1280px</code> 以下时，右侧目录会自动收起为文章顶部的可折叠「目录」面板，点选章节后自动收起。
+            </p>
+
+            <h2 id="ending">五、文末短节触底激活验证</h2>
+            <p>
+              这一节刻意保持较短：你可以直接点击右侧目录的「五、文末短节触底激活验证」，或者一路滚到页面最底部，观察高亮与指示条是否稳稳停在最后一节而不会弹回上一节。同时右下角/侧栏底部的「返回顶部」按钮已浮现，点击可一键平滑回到顶部。
+            </p>
+          </div>
+        </article>
+
+        <aside class="post-sidebar" aria-label="目录">
+          <div class="post-sidebar-inner">
+            <p class="post-toc-title">目录</p>
+            <nav class="post-toc" aria-label="目录">
+              <div class="post-toc-list-wrap">
+                <span class="post-toc-indicator" aria-hidden="true"></span>
+                <ol class="toc">
+                  <li class="toc-item">
+                    <a class="toc-link" href="#typography">一、霞鹜文楷与无框纸感排版</a>
+                    <ol class="toc-child">
+                      <li class="toc-item"><a class="toc-link" href="#heading-anchors">1.1 标题锚点与轻提示</a></li>
+                    </ol>
+                  </li>
+                  <li class="toc-item"><a class="toc-link" href="#code-and-table">二、代码块复制与响应式宽表格</a></li>
+                  <li class="toc-item"><a class="toc-link" href="#media-lightbox">三、图片与 Mermaid 灯箱放大预览</a></li>
+                  <li class="toc-item"><a class="toc-link" href="#toc-design">四、右侧吸顶目录与滑动指示条</a></li>
+                  <li class="toc-item"><a class="toc-link" href="#ending">五、文末短节触底激活验证</a></li>
+                </ol>
+              </div>
+            </nav>
+            <a class="back-top-link" href="#top" aria-label="返回顶部" title="返回顶部">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </a>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </div>
+  <script src="../source/js/theme.js"></script>
+</body>
+</html>
