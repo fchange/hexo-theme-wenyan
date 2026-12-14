@@ -96,9 +96,14 @@ footer:
 
 footer_info: © Your Name
 
+# Base URL for npm-hosted assets (webfont, Mermaid, MathJax, Valine).
+# Switch this single URL to change the CDN site-wide.
+cdn:
+  npm: https://s4.zstatic.net/npm
+
 latex: true
 
 # Mermaid diagrams rendered on demand when a page contains ```mermaid blocks.
 mermaid:
   enable: true
-  cdn: https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
+  cdn: "" # Optional full script URL; defaults to <cdn.npm>/mermaid@11.4.1/dist/mermaid.min.js

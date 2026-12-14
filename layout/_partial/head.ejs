@@ -36,6 +36,26 @@
     var accentColor = /^#[0-9a-f]{6}$/i.test(customAccent || '')
       ? customAccent
       : (accentPresets[accentPreset] || accentPresets.cinnabar);
+    var npmCdn = ((theme.cdn && theme.cdn.npm) || 'https://s4.zstatic.net/npm').replace(/\/+$/, '');
+    var npmOriginMatch = npmCdn.match(/^https?:\/\/[^/]+/i);
+    var npmOrigin = npmOriginMatch ? npmOriginMatch[0] : '';
+
+    var pageHtml = typeof page.content === 'string' ? page.content : '';
+    var pageTextNoCode = pageHtml.replace(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+    var hasLatex = false;
+    if (page.latex === true || page.math === true) {
+      hasLatex = true;
+    } else if (theme.latex && page.latex !== false && page.math !== false && pageTextNoCode) {
+      hasLatex = /\$\$|\\\[|\\\(|\\begin\{|\$[^\s$<][^$<]{0,200}?\$/.test(pageTextNoCode);
+    }
+
+    var mermaidConfig = theme.mermaid;
+    var mermaidEnabled = mermaidConfig === undefined
+      || mermaidConfig === true
+      || (typeof mermaidConfig === 'object' && mermaidConfig !== null && mermaidConfig.enable !== false);
+    var mermaidCdn = (typeof mermaidConfig === 'object' && mermaidConfig && mermaidConfig.cdn)
+      || (npmCdn + '/mermaid@11.4.1/dist/mermaid.min.js');
+    var hasMermaid = mermaidEnabled && /class=["'][^"']*\bmermaid\b/.test(pageHtml);
   %>
   <title><%= fullTitle %></title>
   <% if (config.author) { %><meta name="author" content="<%= config.author %>"><% } %>
@@ -60,8 +80,15 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.1.0/style.css">
+  <% if (npmOrigin) { %><link rel="preconnect" href="<%= npmOrigin %>" crossorigin><% } %>
+  <% if (hasMermaid) { %><link rel="preload" as="script" href="<%= mermaidCdn %>"><% } %>
+  <link rel="stylesheet" href="<%= npmCdn %>/lxgw-wenkai-lite-webfont@1.1.0/lxgwwenkailite-regular.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="<%= npmCdn %>/lxgw-wenkai-lite-webfont@1.1.0/lxgwwenkailite-bold.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="<%= npmCdn %>/lxgw-wenkai-lite-webfont@1.1.0/lxgwwenkailite-regular.css">
+    <link rel="stylesheet" href="<%= npmCdn %>/lxgw-wenkai-lite-webfont@1.1.0/lxgwwenkailite-bold.css">
+  </noscript>
   <link rel="stylesheet" href="<%- url_for('/css/theme.css') %>">
   <style>:root { --accent-source: <%= accentColor %>; }</style>
-  <% if (theme.latex) { %><script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script><% } %>
+  <% if (hasLatex) { %><script type="text/javascript" src="<%= npmCdn %>/mathjax@2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script><% } %>
 </head>

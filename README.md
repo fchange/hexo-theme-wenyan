@@ -136,6 +136,9 @@ search:
 stats:
   busuanzi: true
   endpoint: https://busuanzi.ibruce.info/busuanzi
+
+cdn:
+  npm: https://s4.zstatic.net/npm # applies to webfont, Mermaid, MathJax, and Valine
 ```
 
 ## Features

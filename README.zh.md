@@ -104,6 +104,9 @@ search:
 stats:
   busuanzi: true
   endpoint: https://busuanzi.ibruce.info/busuanzi
+
+cdn:
+  npm: https://s4.zstatic.net/npm # 统一作用于字体、Mermaid、MathJax 与 Valine
 ```
 
 内联图标默认启用手绘风格，由 SVG 湍流 + 位移滤镜实时渲染——不修改任何图标资源，站点 Logo 保持锐利。可以调整抖动参数或整体关闭：
