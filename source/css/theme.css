@@ -327,6 +327,14 @@ button, input, textarea { font: inherit; }
 .code-copy-label[data-visible="false"] { opacity: 0; transform: scale(.92); filter: blur(2px); pointer-events: none; }
 .code-copy-label[data-visible="true"] { opacity: 1; transform: scale(1); filter: blur(0); }
 
+/* Mermaid Diagrams */
+.post-content .mermaid { margin: 1.5rem 0; padding: 1.25rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: color-mix(in srgb, var(--muted) 45%, var(--background)); overflow-x: auto; overscroll-behavior-x: contain; text-align: center; cursor: zoom-in; transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
+@media (hover: hover) and (pointer: fine) {
+  .post-content .mermaid:hover { border-color: var(--muted-foreground); }
+}
+.post-content .mermaid svg { display: inline-block; max-width: 100%; height: auto; }
+.post-content .mermaid p { margin: 0; font-size: inherit; line-height: 1.4; }
+
 /* Media & Mermaid Lightbox */
 .wenyan-lightbox-backdrop { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 32px); background: var(--overlay); backdrop-filter: blur(6px); opacity: 0; transition: opacity 160ms var(--ease-out); }
 .wenyan-lightbox-backdrop[data-open="true"] { opacity: 1; transition: opacity 220ms var(--ease-out); }

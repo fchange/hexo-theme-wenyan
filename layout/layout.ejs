@@ -7,8 +7,14 @@
   var sketchFreq = Number(sketchConfig.base_frequency) || 0.062;
   var sketchScale = Number(sketchConfig.scale) || 6;
   var sketchAnimate = sketchConfig.animate === true;
+  var mermaidConfig = theme.mermaid;
+  var mermaidEnabled = mermaidConfig === undefined
+    || mermaidConfig === true
+    || (typeof mermaidConfig === 'object' && mermaidConfig !== null && mermaidConfig.enable !== false);
+  var mermaidCdn = (typeof mermaidConfig === 'object' && mermaidConfig && mermaidConfig.cdn)
+    || 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';
 %>
-<body class="<%= page.layout === 'post' ? 'is-post' : 'is-page' %><%= headerMotion ? ' has-header-motion' : '' %><%= sketchEnabled ? ' has-sketch' : '' %>" style="--header-motion-duration: <%= motionDuration %>ms" data-copy-label="<%= __('copy') %>" data-copied-label="<%= __('copied') %>" data-copy-failed-label="<%= __('copy_failed') %>" data-light-theme-label="<%= __('light_theme') %>" data-dark-theme-label="<%= __('dark_theme') %>">
+<body class="<%= page.layout === 'post' ? 'is-post' : 'is-page' %><%= headerMotion ? ' has-header-motion' : '' %><%= sketchEnabled ? ' has-sketch' : '' %>" style="--header-motion-duration: <%= motionDuration %>ms" data-copy-label="<%= __('copy') %>" data-copied-label="<%= __('copied') %>" data-copy-failed-label="<%= __('copy_failed') %>" data-light-theme-label="<%= __('light_theme') %>" data-dark-theme-label="<%= __('dark_theme') %>"<% if (mermaidEnabled) { %> data-mermaid-cdn="<%= mermaidCdn %>"<% } %>>
   <a id="top"></a>
   <% if (sketchEnabled) { %>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">

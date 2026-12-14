@@ -97,3 +97,8 @@ footer:
 footer_info: © Your Name
 
 latex: true
+
+# Mermaid diagrams rendered on demand when a page contains ```mermaid blocks.
+mermaid:
+  enable: true
+  cdn: https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js

@@ -121,6 +121,7 @@
     if (!figure || figure.dataset.enhanced === 'true') return;
 
     var language = detectLanguage(figure);
+    if (language === 'mermaid' && document.body.dataset.mermaidCdn) return;
     var codePre = figure.querySelector('.code pre') || figure.querySelector('pre');
     if (!codePre) return;
 
@@ -699,6 +700,155 @@
     });
   }
 
+  var mermaidLoadPromise = null;
+  var mermaidRenderSeq = 0;
+
+  function extractHexoCodeText(preEl) {
+    if (!preEl) return '';
+    var lines = preEl.querySelectorAll('.line');
+    if (lines.length) {
+      return Array.prototype.map.call(lines, function (line) {
+        return line.textContent || '';
+      }).join('\n').trim();
+    }
+    return (preEl.textContent || '').trim();
+  }
+
+  function collectMermaidTargets() {
+    var postContent = document.querySelector('.post-content') || document.querySelector('.page-content');
+    if (!postContent) return [];
+
+    var targets = [];
+
+    var figures = postContent.querySelectorAll('figure.highlight.mermaid');
+    for (var i = 0; i < figures.length; i += 1) {
+      var figure = figures[i];
+      var codePre = figure.querySelector('.code pre') || figure.querySelector('pre');
+      var source = extractHexoCodeText(codePre);
+      if (source) targets.push({ replaceEl: figure, source: source });
+    }
+
+    var codeEls = postContent.querySelectorAll('pre > code.language-mermaid, pre > code.mermaid');
+    for (var j = 0; j < codeEls.length; j += 1) {
+      var codeEl = codeEls[j];
+      if (codeEl.closest('figure.highlight')) continue;
+      var preEl = codeEl.parentNode;
+      var text = (codeEl.textContent || '').trim();
+      if (preEl && text) targets.push({ replaceEl: preEl, source: text });
+    }
+
+    var existing = postContent.querySelectorAll('.mermaid');
+    for (var k = 0; k < existing.length; k += 1) {
+      var el = existing[k];
+      if (el.tagName === 'CODE' || el.closest('figure.highlight')) continue;
+      var raw = el.dataset.mermaidSource || (el.textContent || '').trim();
+      if (!raw) continue;
+      if (el.tagName === 'PRE') {
+        targets.push({ replaceEl: el, source: raw });
+      } else {
+        el.dataset.mermaidSource = raw;
+        targets.push({ containerEl: el, source: raw });
+      }
+    }
+
+    return targets;
+  }
+
+  function loadMermaidLibrary(cdnUrl) {
+    if (window.mermaid && typeof window.mermaid.render === 'function') {
+      return Promise.resolve(window.mermaid);
+    }
+    if (mermaidLoadPromise) return mermaidLoadPromise;
+
+    mermaidLoadPromise = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = cdnUrl;
+      script.async = true;
+      script.onload = function () {
+        if (window.mermaid && typeof window.mermaid.render === 'function') {
+          resolve(window.mermaid);
+        } else {
+          reject(new Error('Mermaid failed to initialize'));
+        }
+      };
+      script.onerror = function () {
+        mermaidLoadPromise = null;
+        reject(new Error('Failed to load Mermaid from ' + cdnUrl));
+      };
+      document.head.appendChild(script);
+    });
+
+    return mermaidLoadPromise;
+  }
+
+  function renderMermaidContainers(themeName) {
+    var containers = document.querySelectorAll('.mermaid[data-mermaid-source]');
+    if (!containers.length || !window.mermaid) return;
+
+    var isDark = themeName === 'dark';
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: isDark ? 'dark' : 'neutral',
+      fontFamily: '"LXGW WenKai Lite", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
+    });
+
+    Array.prototype.forEach.call(containers, function (container) {
+      var source = container.dataset.mermaidSource;
+      if (!source) return;
+      mermaidRenderSeq += 1;
+      var renderId = 'wenyan-mermaid-' + mermaidRenderSeq;
+      window.mermaid.render(renderId, source)
+        .then(function (result) {
+          container.innerHTML = result.svg;
+          if (typeof result.bindFunctions === 'function') {
+            result.bindFunctions(container);
+          }
+          container.dataset.mermaidReady = 'true';
+        })
+        .catch(function (error) {
+          if (window.console && console.warn) {
+            console.warn('[wenyan] Mermaid render failed:', error);
+          }
+          if (!container.querySelector('svg')) {
+            var pre = document.createElement('pre');
+            var code = document.createElement('code');
+            code.textContent = source;
+            pre.appendChild(code);
+            container.innerHTML = '';
+            container.appendChild(pre);
+          }
+        });
+    });
+  }
+
+  function initMermaid() {
+    var cdnUrl = document.body.dataset.mermaidCdn;
+    if (!cdnUrl) return;
+
+    var targets = collectMermaidTargets();
+    if (!targets.length) return;
+
+    loadMermaidLibrary(cdnUrl)
+      .then(function () {
+        for (var i = 0; i < targets.length; i += 1) {
+          var item = targets[i];
+          if (item.replaceEl && item.replaceEl.parentNode) {
+            var container = document.createElement('div');
+            container.className = 'mermaid';
+            container.dataset.mermaidSource = item.source;
+            item.replaceEl.parentNode.replaceChild(container, item.replaceEl);
+          }
+        }
+        renderMermaidContainers(document.documentElement.dataset.theme || 'light');
+      })
+      .catch(function (error) {
+        if (window.console && console.warn) {
+          console.warn('[wenyan] Mermaid unavailable, falling back to code blocks:', error);
+        }
+      });
+  }
+
   function initThemeToggle() {
     var button = document.querySelector('.theme-toggle');
     if (!button) return;
@@ -716,6 +866,7 @@
       try { localStorage.setItem('wenyan-theme', next); } catch (error) {}
       document.cookie = 'wenyan-theme=' + next + '; path=/; max-age=31536000; SameSite=Lax';
       updateLabel(next);
+      renderMermaidContainers(next);
     });
   }
 
@@ -786,6 +937,7 @@
 
   function initTheme() {
     initCodeBlocks();
+    initMermaid();
     initPostTables();
     initHeadingAnchors();
     initMobileMenu();

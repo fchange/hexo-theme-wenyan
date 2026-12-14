@@ -143,7 +143,7 @@ stats:
 - **Editorial reading:** compact featured-post index, narrow long-form content, sticky desktop TOC, and semantic year-grouped archives
 - **Personalization:** light/dark mode, three accent presets, one-color custom accents, ordered navigation, and configurable footer
 - **Content model:** categories, tags, linked posts, per-post TOC and comments, friends pages, and localized metadata
-- **Utilities:** responsive Lucide navigation, copyable code blocks, optional Google site search, Busuanzi counters, Valine, and MathJax
+- **Utilities:** responsive Lucide navigation, copyable code blocks, on-demand Mermaid diagrams with lightbox zoom, optional Google site search, Busuanzi counters, Valine, and MathJax
 - **Simple maintenance:** one readable stylesheet and no theme build step
 
 Like the upstream template, the home page only lists posts with `featured: true` in front matter:
